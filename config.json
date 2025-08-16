@@ -1,0 +1,64 @@
+{
+  "models": {
+    "default_algorithm": "random_forest",
+    "default_threshold": 0.0002,
+    "enable_xgboost": true,
+    "supported_algorithms": ["random_forest", "svm", "xgboost"]
+  },
+  "data": {
+    "max_batch_size": 1000,
+    "max_file_size_mb": 50,
+    "required_features": [
+      "inlet_temp_hot",
+      "outlet_temp_hot", 
+      "inlet_temp_cold",
+      "outlet_temp_cold",
+      "inlet_pressure_hot",
+      "outlet_pressure_hot",
+      "inlet_pressure_cold", 
+      "outlet_pressure_cold",
+      "flow_rate_hot",
+      "flow_rate_cold",
+      "operating_time"
+    ],
+    "valid_ranges": {
+      "inlet_temp_hot": [50, 300],
+      "outlet_temp_hot": [40, 280],
+      "inlet_temp_cold": [0, 100],
+      "outlet_temp_cold": [5, 120],
+      "inlet_pressure_hot": [1, 20],
+      "outlet_pressure_hot": [0.5, 20],
+      "inlet_pressure_cold": [1, 15],
+      "outlet_pressure_cold": [0.5, 15],
+      "flow_rate_hot": [1, 200],
+      "flow_rate_cold": [1, 300],
+      "operating_time": [0, 50000]
+    }
+  },
+  "dashboard": {
+    "title": "Heat Exchanger Fouling Prediction",
+    "theme": "light",
+    "enable_feature_importance": true,
+    "enable_data_visualization": true,
+    "enable_batch_processing": true,
+    "max_visualization_points": 500
+  },
+  "maintenance": {
+    "default_threshold": 0.0002,
+    "threshold_ranges": {
+      "min": 0.0001,
+      "max": 0.001
+    },
+    "status_levels": {
+      "critical": 1.5,
+      "warning": 1.0,
+      "caution": 0.7,
+      "normal": 0.0
+    }
+  },
+  "api": {
+    "timeout": 30,
+    "max_retries": 3,
+    "enable_logging": true
+  }
+}
